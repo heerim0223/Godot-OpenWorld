@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ch4j7bk6fl68e"]
+
+[ext_resource type="Script" uid="uid://gt1motq1dpo4" path="res://Scripts/Ladder.gd" id="0_ladder_script"]
+[ext_resource type="Texture2D" uid="uid://b8wy8u8dvalag" path="res://Assets/Tilesets/ground_dirt_orange_darker_hole.png" id="1_10d6d"]
+[ext_resource type="FontFile" uid="uid://b8sl5gtdll2cw" path="res://Fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_4gp4o"]
+[ext_resource type="Texture2D" path="res://Assets/UI/HotbarSlotSelected.tres" id="3_i76ws"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hojfu"]
+atlas = ExtResource("1_10d6d")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gp4o"]
+atlas = ExtResource("1_10d6d")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i76ws"]
+atlas = ExtResource("1_10d6d")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i62em"]
+atlas = ExtResource("1_10d6d")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fixfo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hojfu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gp4o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i76ws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i62em")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m5r5l"]
+radius = 32.0
+height = 80.0
+
+[node name="Ladder" type="Sprite2D" unique_id=199480424]
+script = ExtResource("0_ladder_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=66102895]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_fixfo")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=635170303]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=440022571]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_m5r5l")
+
+[node name="HotbarSlotSelected" type="Sprite2D" parent="." unique_id=161259429]
+position = Vector2(0, -64)
+scale = Vector2(1.3333334, 1.3333334)
+texture = ExtResource("3_i76ws")
+
+[node name="Label" type="Label" parent="HotbarSlotSelected" unique_id=250236452]
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 17.999996
+offset_bottom = 17.999992
+theme_override_colors/font_color = Color(0.5647059, 0.38431373, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("3_4gp4o")
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1

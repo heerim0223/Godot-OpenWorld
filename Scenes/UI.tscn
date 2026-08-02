@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://bon8wgasu0723"]
+
+[ext_resource type="Script" uid="uid://c6v1te5i537j4" path="res://Scripts/InventoryUI.gd" id="1_nxvpl"]
+[ext_resource type="PackedScene" path="res://Scenes/Slot.tscn" id="1_w371h"]
+[ext_resource type="Texture2D" uid="uid://ckpqc08meehcy" path="res://Assets/UI/DialougeUI/dialog box.png" id="3_dialog"]
+[ext_resource type="PackedScene" path="res://Scenes/Hotbar.tscn" id="4_hfhsn"]
+[ext_resource type="Texture2D" uid="uid://b2jxyecxnb6bh" path="res://Assets/UI/Sprite_sheet_for_Basic_Pack.png" id="6_coin"]
+[ext_resource type="Script" uid="uid://bwt47hw2hb0pm" path="res://Scripts/HealthUI.gd" id="7_health"]
+[ext_resource type="Script" uid="uid://cr21ef40a4fel" path="res://Scripts/CoinUI.gd" id="8_coin"]
+[ext_resource type="Texture2D" uid="uid://dat8sabe621mh" path="res://Assets/UI/PortraitFace.tres" id="9_face"]
+[ext_resource type="Script" uid="uid://ngip10r1hfy3" path="res://Scripts/PortraitUI.gd" id="10_portrait"]
+
+[node name="UI" type="Control" unique_id=195335203]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatusBar" type="VBoxContainer" parent="." unique_id=1529702681]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 100.0
+theme_override_constants/separation = 8
+
+[node name="Emote" type="Control" parent="StatusBar" unique_id=2073598452]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Frame" type="NinePatchRect" parent="StatusBar/Emote" unique_id=445836607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture = ExtResource("3_dialog")
+region_rect = Rect2(7, 11, 30, 28)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Face" type="TextureRect" parent="StatusBar/Emote/Frame" unique_id=1284729783]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_face")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("10_portrait")
+
+[node name="Health" type="Control" parent="StatusBar" unique_id=1881846891]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+script = ExtResource("7_health")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StatusBar/Health" unique_id=1896288444]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 124.0
+offset_top = -56.0
+offset_right = 124.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+theme_override_constants/separation = 4
+
+[node name="Money" type="Control" parent="StatusBar" unique_id=223344667]
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 2
+size_flags_horizontal = 0
+script = ExtResource("8_coin")
+
+[node name="Badge" type="NinePatchRect" parent="StatusBar/Money" unique_id=1622149678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 124.0
+offset_top = -44.0
+offset_right = 124.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_coin")
+region_rect = Rect2(614, 5, 20, 21)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+
+[node name="Label" type="Label" parent="StatusBar/Money/Badge" unique_id=192442564]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Inventory" type="Control" parent="." unique_id=1868907480]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -164.0
+offset_right = 140.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nxvpl")
+slot_scene = ExtResource("1_w371h")
+
+[node name="Panel" type="NinePatchRect" parent="Inventory" unique_id=1730017119]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_dialog")
+region_rect = Rect2(7, 11, 30, 28)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="Inventory/Panel" unique_id=761923335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 5
+
+[node name="Hotbar" parent="." unique_id=1724380087 instance=ExtResource("4_hfhsn")]
+layout_mode = 1
+offset_top = -184.0
+offset_bottom = -120.0

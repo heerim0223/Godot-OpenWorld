@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cer8yr65efhvg"]
+
+[ext_resource type="PackedScene" uid="uid://ds5wr8riajihv" path="res://Scenes/Player.tscn" id="1_js4ul"]
+[ext_resource type="PackedScene" uid="uid://bon8wgasu0723" path="res://Scenes/UI.tscn" id="2_ym0gj"]
+
+[node name="DungeonMap3" type="Node2D" unique_id=1125879447]
+
+[node name="Collision" type="Node2D" parent="." unique_id=591894685]
+
+[node name="Player" parent="." unique_id=710443524 instance=ExtResource("1_js4ul")]
+
+[node name="Tile2" type="Node2D" parent="." unique_id=455121139]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1140753444]
+visible = false
+
+[node name="UI" parent="CanvasLayer" unique_id=195335203 instance=ExtResource("2_ym0gj")]

@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://bon8wgasu0723"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Slot.tscn" id="1_w371h"]
+[ext_resource type="Texture2D" uid="uid://cixdkk5b3om5b" path="res://Assets/UI/SlotBackground.tres" id="3_dewlx"]
+[ext_resource type="PackedScene" path="res://Scenes/Hotbar.tscn" id="4_hotbar"]
+
+[sub_resource type="GDScript" id="GDScript_dewlx"]
+script/source = "extends Control
+class_name InventoryUI
+
+## 인스펙터에서 연결: Slot.tscn을 만들어서 지정
+@export var slot_scene: PackedScene
+
+@onready var grid: GridContainer = $Panel/GridContainer
+
+var slot_nodes: Array = []
+
+func _ready() -> void:
+	Inventory.inventory_changed.connect(_refresh)
+	_build_slots()
+	_refresh()
+	visible = false  # 시작할 때는 창이 닫혀있음
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"toggle_inventory\"):
+		print(\"토글 입력 감지됨! 현재 visible = \", visible)
+		visible = not visible
+		get_viewport().set_input_as_handled()
+
+func _build_slots() -> void:
+	for i in range(Inventory.SLOT_COUNT):
+		var slot_node: Slot = slot_scene.instantiate()
+		slot_node.slot_index = i
+		slot_node.inventory_ui = self
+		slot_node.slot_clicked.connect(_on_slot_clicked)
+		grid.add_child(slot_node)
+		slot_nodes.append(slot_node)
+
+func _refresh() -> void:
+	for i in range(Inventory.slots.size()):
+		var data = Inventory.slots[i]
+		var node: Slot = slot_nodes[i]
+		if data == null:
+			node.clear_slot()
+		else:
+			node.set_slot(data.item, data.quantity)
+
+func _on_slot_clicked(index: int) -> void:
+	# 예: 더블클릭으로 장비 착용, 우클릭으로 버리기 등은 여기서 분기
+	print(\"슬롯 클릭됨: \", index)
+
+func on_slot_drop(from_index: int, to_index: int) -> void:
+	Inventory.move_item(from_index, to_index)
+"
+
+[node name="UI" type="Control" unique_id=195335203]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatusBar" type="Control" parent="." unique_id=1529702681]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Emote" type="Control" parent="StatusBar" unique_id=2073598452]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="StatusBar/Emote" unique_id=494210838]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="GridContainer" parent="StatusBar/Emote" unique_id=1027062447]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Health" type="Control" parent="StatusBar" unique_id=1881846891]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="StatusBar/Health" unique_id=1764299732]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="GridContainer" parent="StatusBar/Health" unique_id=1748490139]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Money" type="Control" parent="StatusBar" unique_id=223344667]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="StatusBar/Money" unique_id=1762563494]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="GridContainer" parent="StatusBar/Money" unique_id=1778924130]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Inventory" type="Control" parent="." unique_id=1868907480]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -164.0
+offset_right = 140.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_dewlx")
+slot_scene = ExtResource("1_w371h")
+
+[node name="Panel" type="NinePatchRect" parent="Inventory" unique_id=1730017119]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_dewlx")
+region_rect = Rect2(7, 11, 30, 28)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="Inventory/Panel" unique_id=761923335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 5
+
+[node name="Hotbar" parent="." unique_id=1907910339 instance=ExtResource("4_hotbar")]
+layout_mode = 1

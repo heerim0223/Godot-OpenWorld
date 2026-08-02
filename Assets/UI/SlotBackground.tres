@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cixdkk5b3om5b"]
+
+[ext_resource type="Texture2D" uid="uid://b238j2iwrwup2" path="res://Assets/Emojis/emoji style ui/Inventory_Blocks_Spritesheet.png" id="1"]
+
+[resource]
+atlas = ExtResource("1")
+region = Rect2(48, 96, 48, 48)
